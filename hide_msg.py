@@ -6,9 +6,10 @@ def msg_to_bin(msg):
     bin_msg = ""
     for c in msg_byts:
         bin_msg += format(c, "08b")
+    bin_msg += "00000000"
     return bin_msg
 def hide(source, dest, msg):
-    img = Image.open(source)
+    img = Image.open(source).convert("RGB")
     width, height = img.size
     index = 0
     bin_msg = msg_to_bin(msg) 
