@@ -15,10 +15,11 @@ def hide(source, dest, msg):
     width, height = img.size
     index = 0
     capacity = width * height * 3
-    if len(msg_to_bin) > capacity:
+    bin_msg = msg_to_bin(data) 
+    if len(bin_msg) > capacity:
         raise ValueError("Message is too large for this image")
 
-    bin_msg = msg_to_bin(data) 
+    
     for y in range(height):
         if index >= len(bin_msg):
             break
